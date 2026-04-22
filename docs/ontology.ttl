@@ -1,0 +1,1048 @@
+@prefix : <http://example.org/meddevice#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/meddevice#> .
+
+<http://example.org/meddevice#> rdf:type owl:Ontology ;
+                                 owl:versionIRI <http://example.org/meddevice/1.0> ;
+                                 <http://purl.org/dc/elements/1.1/creator> "Neda El Mansouri Ben Rahmoun" ,
+                                                                           "https://creativecommons.org/licenses/by/4.0/" ;
+                                 <http://purl.org/dc/elements/1.1/description> "Ontology for representing medical devices, incidents, risks and regulatory information." ;
+                                 <http://purl.org/dc/elements/1.1/title> "Medical Device Risk Ontology" ;
+                                 <http://purl.org/dc/terms/abstract> "This ontology models medical devices, incidents and associated risks, including severity levels and corrective actions." ;
+                                 <http://purl.org/dc/terms/bibliographicCitation> "Medical Device Risk Ontology, 2026." ;
+                                 <http://purl.org/dc/terms/created> "2026-04-19"^^xsd:date ;
+                                 <http://purl.org/dc/terms/issued> "2026-04-21"^^xsd:date ;
+                                 <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ,
+                                                                    "" ,
+                                                                    "https://creativecommons.org/licenses/by/4.0/" ;
+                                 <http://purl.org/dc/terms/publisher> "UOC" ;
+                                 rdfs:comment "This ontology has been developed to represent the relationships between medical devices, incidents, risks and regulatory actions." ;
+                                 owl:versionIRI "http://example.org/meddevice/1.0" ;
+                                 owl:versionInfo "v1.0" ;
+                                 <vann:preferredNamespacePrefix> "meddevice" ;
+                                 <vann:preferredNamespaceUri> "http://example.org/meddevice#" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/elements/1.1/creator
+<http://purl.org/dc/elements/1.1/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/description
+<http://purl.org/dc/elements/1.1/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/title
+<http://purl.org/dc/elements/1.1/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/abstract
+<http://purl.org/dc/terms/abstract> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/bibliographicCitation
+<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+<http://purl.org/dc/terms/created> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/publisher
+<http://purl.org/dc/terms/publisher> rdf:type owl:AnnotationProperty .
+
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2000/01/rdf-schema#sameAs
+rdfs:sameAs rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2002/07/owl#sameAs
+owl:sameAs rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2002/07/owl#versionIRI
+owl:versionIRI rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2002/07/owl#versionInfo
+owl:versionInfo rdf:type owl:AnnotationProperty .
+
+
+###  vann:preferredNamespacePrefix
+<vann:preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  vann:preferredNamespaceUri
+<vann:preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/meddevice#affectsDevice
+:affectsDevice rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf owl:topObjectProperty ;
+               rdfs:domain :CorrectiveAction ;
+               rdfs:range :Device ;
+               rdfs:comment "Links a corrective action to the affected device." ;
+               rdfs:label "affects device" .
+
+
+###  http://example.org/meddevice#associatedProbability
+:associatedProbability rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain :Risk ;
+                       rdfs:range :Probability ;
+                       rdfs:comment "Links a risk to its probability level." ;
+                       rdfs:label "associated probability" .
+
+
+###  http://example.org/meddevice#associatedRegulatoryFramework
+:associatedRegulatoryFramework rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf owl:topObjectProperty ;
+                               rdfs:domain :Device ;
+                               rdfs:range :RegulatoryFramework ;
+                               rdfs:comment "Links a device to the applicable regulatory framework." ;
+                               rdfs:label "associated regulatory framework" .
+
+
+###  http://example.org/meddevice#associatedRiskClass
+:associatedRiskClass rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:domain :Device ;
+                     rdfs:range :RiskClass ;
+                     rdfs:comment "Links a device to its risk class." ;
+                     rdfs:label "associated risk class" .
+
+
+###  http://example.org/meddevice#associatedSeverity
+:associatedSeverity rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf owl:topObjectProperty ;
+                    rdfs:domain :Risk ;
+                    rdfs:range :Severity ;
+                    rdfs:comment "Links a risk to its severity level." ;
+                    rdfs:label "associated severity" .
+
+
+###  http://example.org/meddevice#hasDeviceType
+:hasDeviceType rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf owl:topObjectProperty ;
+               rdfs:domain :Device ;
+               rdfs:range :Device ;
+               rdfs:comment "Indicates the type or category of a device." ,
+                            "Links an entity to a device type." ;
+               rdfs:label "has device type" .
+
+
+###  http://example.org/meddevice#hasIncident
+:hasIncident rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf owl:topObjectProperty ;
+             rdfs:domain :Device ;
+             rdfs:range :Incident ;
+             rdfs:comment "Relates a medical device to an incident associated with it."@en ;
+             rdfs:label "has incident"@en .
+
+
+###  http://example.org/meddevice#hasManufacturer
+:hasManufacturer rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 rdfs:domain :Device ;
+                 rdfs:range :Manufacturer ;
+                 rdfs:comment "Relates a medical device to its manufacturer."@en ;
+                 rdfs:label "has manufacturer"@en .
+
+
+###  http://example.org/meddevice#hasRisk
+:hasRisk rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf owl:topObjectProperty ;
+         rdfs:domain :Incident ;
+         rdfs:range :Risk ;
+         rdfs:comment "Relates an incident to the risk involved."@en ;
+         rdfs:label "has risk"@en .
+
+
+###  http://example.org/meddevice#hasRiskCategory
+:hasRiskCategory rdf:type owl:ObjectProperty ;
+                 rdfs:domain :Risk ;
+                 rdfs:range :RiskCategory ;
+                 rdfs:comment "Links a risk to its category." ;
+                 rdfs:label "has risk category" .
+
+
+###  http://example.org/meddevice#hasStatus
+:hasStatus rdf:type owl:ObjectProperty ;
+           rdfs:domain :Incident ;
+           rdfs:range :StatusType ;
+           rdfs:comment "Links an incident to its status." ;
+           rdfs:label "has status" .
+
+
+###  http://example.org/meddevice#refersToIncident
+:refersToIncident rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain :ActionType ;
+                  rdfs:range :Incident ;
+                  rdfs:comment "Links a corrective action to a related incident." ;
+                  rdfs:label "refers to incident" .
+
+
+###  http://example.org/meddevice#reportedBy
+:reportedBy rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf owl:topObjectProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range :Manufacturer ;
+            rdfs:comment "Links an incident to the manufacturer that reported it." ;
+            rdfs:label "reported by" .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/meddevice#action_date
+:action_date rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :CorrectiveAction ;
+             rdfs:range xsd:date ;
+             rdfs:comment "Stores the date when the corrective action was issued." ;
+             rdfs:label "action date" .
+
+
+###  http://example.org/meddevice#authorization_name
+:authorization_name rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain :Manufacturer ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Stores the authorization reference or name." ;
+                    rdfs:label "authorization name" .
+
+
+###  http://example.org/meddevice#closure_date
+:closure_date rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+              rdfs:domain :CorrectiveAction ;
+              rdfs:range xsd:date .
+
+
+###  http://example.org/meddevice#code
+:code rdf:type owl:DatatypeProperty ;
+      rdfs:subPropertyOf owl:topDataProperty ;
+      rdfs:domain :Risk ;
+      rdfs:range xsd:string ;
+      rdfs:comment "Stores a code associated with the resource." ;
+      rdfs:label "code" .
+
+
+###  http://example.org/meddevice#competent_authority
+:competent_authority rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain :Manufacturer ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "Stores the competent authority." ;
+                     rdfs:label "competent authority" .
+
+
+###  http://example.org/meddevice#countries_affected
+:countries_affected rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain :CorrectiveAction ;
+                    rdfs:range xsd:string ;
+                    rdfs:comment "Stores the countries affected by the corrective action." ;
+                    rdfs:label "countries affected" .
+
+
+###  http://example.org/meddevice#country
+:country rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf owl:topDataProperty ;
+         rdfs:domain :Incident ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Stores the country related to the resource." ;
+         rdfs:label "country" .
+
+
+###  http://example.org/meddevice#description
+:description rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :Incident ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Stores a textual description of the resource." ;
+             rdfs:label "description" .
+
+
+###  http://example.org/meddevice#detection_date
+:detection_date rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdfs:domain :Incident ;
+                rdfs:range xsd:date ;
+                rdfs:comment "Stores the date when the issue was detected." ;
+                rdfs:label "detection date" .
+
+
+###  http://example.org/meddevice#email
+:email rdf:type owl:DatatypeProperty ;
+       rdfs:subPropertyOf owl:topDataProperty ;
+       rdfs:domain :Manufacturer ;
+       rdfs:range xsd:string ;
+       rdfs:comment "Stores the contact email." ;
+       rdfs:label "email" .
+
+
+###  http://example.org/meddevice#eudamed_srn
+:eudamed_srn rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :Manufacturer ;
+             rdfs:range xsd:string ;
+             rdfs:comment "Stores the EUDAMED single registration number." ;
+             rdfs:label "EUDAMED SRN" .
+
+
+###  http://example.org/meddevice#event_date
+:event_date rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdfs:domain :Incident ;
+            rdfs:range xsd:date ;
+            rdfs:comment "Stores the date when the event occurred." ;
+            rdfs:label "event date" .
+
+
+###  http://example.org/meddevice#id
+:id rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf owl:topDataProperty ;
+    rdfs:domain :Device ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Stores the identifier of the resource." ;
+    rdfs:label "identifier" .
+
+
+###  http://example.org/meddevice#is_active
+:is_active rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf owl:topDataProperty ;
+           rdfs:domain :Device ;
+           rdfs:range xsd:boolean ;
+           rdfs:comment "Indicates whether the device is active." ;
+           rdfs:label "is active" .
+
+
+###  http://example.org/meddevice#is_implantable
+:is_implantable rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdfs:domain :Device ;
+                rdfs:range xsd:boolean ;
+                rdfs:comment "Indicates whether the device is implantable." ;
+                rdfs:label "is implantable" .
+
+
+###  http://example.org/meddevice#is_ivd
+:is_ivd rdf:type owl:DatatypeProperty ;
+        rdfs:subPropertyOf owl:topDataProperty ;
+        rdfs:domain :Device ;
+        rdfs:range xsd:boolean ;
+        rdfs:comment "Indicates whether the device is an in vitro diagnostic device." ;
+        rdfs:label "is IVD" .
+
+
+###  http://example.org/meddevice#is_reusable
+:is_reusable rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :Device ;
+             rdfs:range xsd:boolean ;
+             rdfs:comment "Indicates whether the device is reusable." ;
+             rdfs:label "is reusable" .
+
+
+###  http://example.org/meddevice#name
+:name rdf:type owl:DatatypeProperty ;
+      rdfs:subPropertyOf owl:topDataProperty ;
+      rdfs:domain :Device ;
+      rdfs:range xsd:string ;
+      rdfs:comment "Stores the name of the resource." ;
+      rdfs:label "name" .
+
+
+###  http://example.org/meddevice#outcome
+:outcome rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf owl:topDataProperty ;
+         rdfs:domain :Incident ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Stores the outcome of the incident." ;
+         rdfs:label "outcome" .
+
+
+###  http://example.org/meddevice#patient_age
+:patient_age rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :Incident ;
+             rdfs:range xsd:integer ;
+             rdfs:comment "Stores the age of the patient involved in the incident." ;
+             rdfs:label "patient age" .
+
+
+###  http://example.org/meddevice#patient_sex
+:patient_sex rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :Incident ;
+             rdfs:range xsd:integer ;
+             rdfs:label "Stores the sex  of the patient involved in the incident." ,
+                        "patient sex" .
+
+
+###  http://example.org/meddevice#purpose
+:purpose rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf owl:topDataProperty ;
+         rdfs:domain :Device ;
+         rdfs:range xsd:string ;
+         rdfs:comment "Stores the intended purpose of the device." ;
+         rdfs:label "purpose" .
+
+
+###  http://example.org/meddevice#report_date
+:report_date rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :Incident ;
+             rdfs:range xsd:date ;
+             rdfs:comment "Stores the date when the incident was reported" ;
+             rdfs:label "report date" .
+
+
+###  http://example.org/meddevice#scope
+:scope rdf:type owl:DatatypeProperty ;
+       rdfs:subPropertyOf owl:topDataProperty ;
+       rdfs:domain :CorrectiveAction ;
+       rdfs:range xsd:string ;
+       rdfs:comment "Stores the scope of the corrective action." ;
+       rdfs:label "scope" .
+
+
+###  http://example.org/meddevice#udi_di
+:udi_di rdf:type owl:DatatypeProperty ;
+        rdfs:subPropertyOf owl:topDataProperty ;
+        rdfs:domain :Device ;
+        rdfs:range xsd:string ;
+        rdfs:comment "Stores the UDI-DI code of the device" ;
+        rdfs:label "UDI-DI" .
+
+
+###  xsd:string
+<xsd:string> rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             owl:deprecated "true"^^xsd:boolean .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/meddevice#ActionType
+:ActionType rdf:type owl:Class ;
+            rdfs:comment "Represents the type of corrective action." ;
+            rdfs:label "ActionType" .
+
+
+###  http://example.org/meddevice#ActiveImplant
+:ActiveImplant rdf:type owl:Class ;
+               rdfs:subClassOf :Device ;
+               rdfs:label "ActiveImplant" .
+
+
+###  http://example.org/meddevice#ClassC
+:ClassC rdf:type owl:Class ;
+        rdfs:subClassOf :RiskClass ;
+        rdfs:comment "Risk class for in vitro diagnostic devices with moderate to high risk." ;
+        rdfs:label "ClassC" .
+
+
+###  http://example.org/meddevice#ClassD
+:ClassD rdf:type owl:Class ;
+        rdfs:subClassOf :RiskClass ;
+        rdfs:comment "Highest risk class for in vitro diagnostic devices." ;
+        rdfs:label "ClassD" .
+
+
+###  http://example.org/meddevice#ClassIII
+:ClassIII rdf:type owl:Class ;
+          rdfs:subClassOf :RiskClass ;
+          rdfs:comment "High-risk medical device class according to regulatory classification." ;
+          rdfs:label "ClassIII" .
+
+
+###  http://example.org/meddevice#ClassIIa
+:ClassIIa rdf:type owl:Class ;
+          rdfs:subClassOf :RiskClass ;
+          rdfs:comment "Medium-risk medical device class." ;
+          rdfs:label "ClassIIa" .
+
+
+###  http://example.org/meddevice#ClassIIb
+:ClassIIb rdf:type owl:Class ;
+          rdfs:subClassOf :RiskClass ;
+          rdfs:comment "Medium-high risk medical device class." ;
+          rdfs:label "ClassIIb" .
+
+
+###  http://example.org/meddevice#Close
+:Close rdf:type owl:Class ;
+       rdfs:subClassOf :StatusType ;
+       rdfs:comment "Represents a closed status." ;
+       rdfs:label "close" .
+
+
+###  http://example.org/meddevice#CorrectiveAction
+:CorrectiveAction rdf:type owl:Class ;
+                  rdfs:comment "Represents an action taken to mitigate or correct a detected problem." ;
+                  rdfs:label "CorrectiveAction" .
+
+
+###  http://example.org/meddevice#Critical
+:Critical rdf:type owl:Class ;
+          rdfs:subClassOf :Severity ;
+          owl:disjointWith :Moderate ,
+                           :Serious ;
+          rdfs:comment "Represents the highest severity level." ;
+          rdfs:label "CRITICAL" .
+
+
+###  http://example.org/meddevice#Device
+:Device rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasManufacturer ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Manufacturer
+                        ] ;
+        rdfs:comment "Medical device regulated under European regulatory frameworks such as MDR or IVDR."@en ,
+                     "Represents a medical device." ;
+        rdfs:label "Device"@en .
+
+
+###  http://example.org/meddevice#DevicePerformance
+:DevicePerformance rdf:type owl:Class ;
+                   rdfs:subClassOf :RiskCategory ;
+                   rdfs:comment "Represents issues related to device performance." ;
+                   rdfs:label "DevicePerformance" .
+
+
+###  http://example.org/meddevice#High
+:High rdf:type owl:Class ;
+      rdfs:subClassOf :Probability ;
+      rdfs:comment "Represents a high probability or high level." ;
+      rdfs:label "high" .
+
+
+###  http://example.org/meddevice#IVDR
+:IVDR rdf:type owl:Class ;
+      rdfs:subClassOf :RegulatoryFramework ;
+      rdfs:comment "Represents the In Vitro Diagnostic Regulation framework." ;
+      rdfs:label "IVDR" .
+
+
+###  http://example.org/meddevice#ImplantableActiveDevice
+:ImplantableActiveDevice rdf:type owl:Class ;
+                         rdfs:subClassOf :Device ;
+                         rdfs:label "ImplantableActiveDevice" .
+
+
+###  http://example.org/meddevice#ImplantableDevice
+:ImplantableDevice rdf:type owl:Class ;
+                   rdfs:subClassOf :Device ;
+                   rdfs:comment "Device intended to be implanted in the human body." ;
+                   rdfs:label "ImplantableDevice" .
+
+
+###  http://example.org/meddevice#InSituCorrection
+:InSituCorrection rdf:type owl:Class ;
+                  rdfs:subClassOf :ActionType ;
+                  rdfs:label "InSituCorrection" .
+
+
+###  http://example.org/meddevice#InVitroDiagnosticDevice
+:InVitroDiagnosticDevice rdf:type owl:Class ;
+                         rdfs:subClassOf :Device ;
+                         rdfs:label "InVitroDiagnosticDevice" .
+
+
+###  http://example.org/meddevice#Incident
+:Incident rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasRisk ;
+                            owl:someValuesFrom :Risk
+                          ] ;
+          rdfs:comment "Event related to the use of a medical device that may cause or has caused harm to a patient."@en ,
+                       "Represents an adverse event related to a medical device." ;
+          rdfs:label "Incident"@en .
+
+
+###  http://example.org/meddevice#Low
+:Low rdf:type owl:Class ;
+     rdfs:subClassOf :Probability ;
+     rdfs:comment "Represents a low probability or low level." ;
+     rdfs:label "low" .
+
+
+###  http://example.org/meddevice#MDR
+:MDR rdf:type owl:Class ;
+     rdfs:subClassOf :RegulatoryFramework ;
+     rdfs:comment "Represents the Medical Device Regulation framework." ;
+     rdfs:label "MDR" .
+
+
+###  http://example.org/meddevice#Manufacturer
+:Manufacturer rdf:type owl:Class ;
+              rdfs:comment "Entity responsible for manufacturing medical devices under regulatory frameworks."@en ,
+                           "Represents the manufacturer of a medical device." ;
+              rdfs:label "Manufacturer"@en .
+
+
+###  http://example.org/meddevice#Medium
+:Medium rdf:type owl:Class ;
+        rdfs:subClassOf :Probability ;
+        rdfs:comment "Represents a medium probability or medium level." ;
+        rdfs:label "meduim" .
+
+
+###  http://example.org/meddevice#Moderate
+:Moderate rdf:type owl:Class ;
+          rdfs:subClassOf :Severity ;
+          rdfs:comment "Represents a moderate severity level." ;
+          rdfs:label "MODERATE" .
+
+
+###  http://example.org/meddevice#NearMissIncident
+:NearMissIncident rdf:type owl:Class ;
+                  rdfs:subClassOf :Incident ;
+                  rdfs:comment "Incident that could have caused harm but did not." ;
+                  rdfs:label "NearMissIncident" .
+
+
+###  http://example.org/meddevice#Open
+:Open rdf:type owl:Class ;
+      rdfs:subClassOf :StatusType ;
+      rdfs:comment "Represents an open status." ;
+      rdfs:label "open" .
+
+
+###  http://example.org/meddevice#PatientHarm
+:PatientHarm rdf:type owl:Class ;
+             rdfs:subClassOf :RiskCategory ;
+             rdfs:comment "Represents harm caused to a patient due to a medical device." ;
+             rdfs:label "PatientHarm" .
+
+
+###  http://example.org/meddevice#Probability
+:Probability rdf:type owl:Class ;
+             rdfs:comment "Represents the probability level associated with a risk." ;
+             rdfs:label "Probability" .
+
+
+###  http://example.org/meddevice#ProductQuality
+:ProductQuality rdf:type owl:Class ;
+                rdfs:subClassOf :RiskCategory ;
+                rdfs:comment "Represents issues related to the quality of a medical device." ;
+                rdfs:label "ProductQuality" .
+
+
+###  http://example.org/meddevice#Recall
+:Recall rdf:type owl:Class ;
+        rdfs:subClassOf :ActionType ;
+        rdfs:comment "Corrective action involving the removal of a device from the market." ;
+        rdfs:label "Recall" .
+
+
+###  http://example.org/meddevice#RegulatoryFramework
+:RegulatoryFramework rdf:type owl:Class ;
+                     rdfs:comment "Represents the regulatory framework applicable to a medical device." ;
+                     rdfs:label "RegulatoryFramework" .
+
+
+###  http://example.org/meddevice#Risk
+:Risk rdf:type owl:Class ;
+      rdfs:comment "Represents a risk associated with a device or incident." ;
+      rdfs:label "RISK" .
+
+
+###  http://example.org/meddevice#RiskCategory
+:RiskCategory rdf:type owl:Class ;
+              rdfs:comment "Represents a category used to classify risks." ;
+              rdfs:label "RiskCategory" .
+
+
+###  http://example.org/meddevice#RiskClass
+:RiskClass rdf:type owl:Class ;
+           rdfs:comment "Represents the regulatory risk classification of a medical device." ;
+           rdfs:label "RiskClass" .
+
+
+###  http://example.org/meddevice#SafetyAlert
+:SafetyAlert rdf:type owl:Class ;
+             rdfs:subClassOf :ActionType ;
+             rdfs:comment "Notification issued to inform about a safety issue related to a device." ;
+             rdfs:label "SafetyAlert" .
+
+
+###  http://example.org/meddevice#SelfTestDevice
+:SelfTestDevice rdf:type owl:Class ;
+                rdfs:subClassOf :Device ;
+                rdfs:label "SelfTestDevice" .
+
+
+###  http://example.org/meddevice#Serious
+:Serious rdf:type owl:Class ;
+         rdfs:subClassOf :Severity ;
+         rdfs:comment "Represents a serious severity level." ;
+         rdfs:label "SERIOUS" .
+
+
+###  http://example.org/meddevice#SeriousIncident
+:SeriousIncident rdf:type owl:Class ;
+                 rdfs:subClassOf :Incident ;
+                 rdfs:comment "Represents an incident with serious consequences." ;
+                 rdfs:label "SeriousIncident" .
+
+
+###  http://example.org/meddevice#Severity
+:Severity rdf:type owl:Class ;
+          rdfs:comment "Represents the severity level of an incident." ;
+          rdfs:label "Severity" .
+
+
+###  http://example.org/meddevice#SingleUseDevice
+:SingleUseDevice rdf:type owl:Class ;
+                 rdfs:subClassOf :Device ;
+                 rdfs:label "SingleUseDevice" .
+
+
+###  http://example.org/meddevice#StatusType
+:StatusType rdf:type owl:Class ;
+            rdfs:comment "Represents the status of an incident or action" ;
+            rdfs:label "StatusType" .
+
+
+###  http://example.org/meddevice#UserNotice
+:UserNotice rdf:type owl:Class ;
+            rdfs:subClassOf :ActionType ;
+            rdfs:comment "Communication directed to users about device usage or risks." ;
+            rdfs:label "UserNotice" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/meddevice#DEV-001
+:DEV-001 rdf:type owl:NamedIndividual ,
+                  :ImplantableDevice ,
+                  :MDR ,
+                  [ rdf:type owl:Restriction ;
+                    owl:onProperty :hasManufacturer ;
+                    owl:someValuesFrom :Manufacturer
+                  ] ;
+         :associatedRiskClass :classIII_ind ;
+         :hasIncident :INC-001 ;
+         :hasManufacturer :MAN-001 ;
+         :id "DEV-001" ;
+         :is_active "true"^^xsd:boolean ;
+         :is_implantable "true"^^xsd:boolean ;
+         :is_ivd "false"^^xsd:boolean ;
+         :is_reusable "false"^^xsd:boolean ;
+         :name "HeartMate 3 LVAD" ;
+         :purpose "Ventricular assist device for end-stage heart failure" ;
+         :udi_di "0010038074000095" ;
+         rdfs:comment "Medical device classified as Class III, implantable and active."@en ;
+         rdfs:label "DEV-001"@en .
+
+
+###  http://example.org/meddevice#FSCA-001
+:FSCA-001 rdf:type owl:NamedIndividual ,
+                   :CorrectiveAction ,
+                   :Open ,
+                   :SafetyAlert ;
+          :affectsDevice :DEV-001 ;
+          :refersToIncident :INC-001 ;
+          :action_date "2024-02-01"^^xsd:date ;
+          :countries_affected "EU-wide" ;
+          :description "Safety alert issued to reduce thrombosis risk." ;
+          :id "FSCA-001" ;
+          :scope "All HeartMate 3 LVAD units implanted since 2020" ;
+          rdfs:comment "Corrective action associated with incident INC-001 affecting device DEV-001."@en ;
+          rdfs:label "FSCA-001"@en .
+
+
+###  http://example.org/meddevice#INC-001
+:INC-001 rdf:type owl:NamedIndividual ,
+                  :Incident ,
+                  :SeriousIncident ;
+         :hasRisk :RSK-003 ;
+         :hasStatus :open_ind ;
+         :reportedBy :MAN-001 ;
+         :country "Germany" ;
+         :description "Patient implanted with HeartMate 3 LVAD developed ischemic stroke 6 months post-implant. Device thrombus confirmed by echocardiography." ;
+         :detection_date "2024-01-10"^^xsd:date ;
+         :event_date "2024-01-08"^^xsd:date ;
+         :id "INC-001" ;
+         :outcome "Serious patient injury - embolic stroke" ;
+         :patient_age 58 ;
+         :report_date "2024-01-15"^^xsd:date ;
+         rdfs:comment "Incident instance associated with device DEV-001 and risk RSK-003."@en ;
+         rdfs:label "INC-001"@en .
+
+
+###  http://example.org/meddevice#MAN-001
+:MAN-001 rdf:type owl:NamedIndividual ,
+                  :Manufacturer ;
+         :authorization_name "IE/2017/001234" ;
+         :competent_authority "Health Products Regulatory Authority" ;
+         :country "Ireland" ;
+         :email "regulatory@medtronic.com" ;
+         :eudamed_srn "SRN-IE-MED-001" ;
+         :id "MAN-001" ;
+         :name "Medtronic plc" ;
+         rdfs:comment "Manufacturer of medical devices in the ontology example."@en ;
+         rdfs:label "MAN-001"@en ;
+         owl:sameAs <http://dbpedia.org/resource/Medtronic> .
+
+
+###  http://example.org/meddevice#RSK-003
+:RSK-003 rdf:type owl:NamedIndividual ,
+                  :Risk ;
+         :associatedSeverity :low_ind ;
+         :hasRiskCategory :patientHarm_ind ;
+         :code "A0201" ;
+         :description "Device-related thrombosis risk" ;
+         :id "RSK-003" ;
+         :name "Thrombosis" ;
+         rdfs:comment "Risk instance associated with the reported incident."@en ;
+         rdfs:label "RSK-003"@en .
+
+
+###  http://example.org/meddevice#classIII_ind
+:classIII_ind rdf:type owl:NamedIndividual ,
+                       :ClassIII ,
+                       :RiskClass .
+
+
+###  http://example.org/meddevice#low_ind
+:low_ind rdf:type owl:NamedIndividual ,
+                  :Low ,
+                  :Probability .
+
+
+###  http://example.org/meddevice#moderate_ind
+:moderate_ind rdf:type owl:NamedIndividual ,
+                       :Moderate ,
+                       :Severity .
+
+
+###  http://example.org/meddevice#open_ind
+:open_ind rdf:type owl:NamedIndividual ,
+                   :StatusType .
+
+
+###  http://example.org/meddevice#patientHarm_ind
+:patientHarm_ind rdf:type owl:NamedIndividual ,
+                          :PatientHarm ,
+                          :RiskCategory .
+
+
+###  http://example.org/meddevice#serious_ind
+:serious_ind rdf:type owl:NamedIndividual ,
+                      :Serious ,
+                      :Severity .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+<http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/s> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/i> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+<http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d> rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Third rule REQ-8" ;
+   rdfs:label "ClassIIa_Moderate" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Risk ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :associatedSeverity ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/s>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#classPredicate> :Moderate ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/s>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRisk ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/i> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasIncident ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/i>
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#classPredicate> :Device ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d>
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :ClassIIa ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "Second rule REQ-8" ;
+   rdfs:label "ClassIIb_Serious" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Risk ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :associatedSeverity ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/s>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#classPredicate> :Serious ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/s>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRisk ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/i> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasIncident ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/i>
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#classPredicate> :Device ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d>
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :ClassIIb ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "First rule REQ-8" ;
+   rdfs:label "ClassIII_Critical" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :Risk ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r>
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> :associatedSeverity ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r> ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/s>
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#classPredicate> :Critical ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/s>
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasRisk ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/i> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/r>
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> :hasIncident ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/i>
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#classPredicate> :Device ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d>
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> :ClassIII ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> <http://www.semanticweb.org/nelmansourib/ontologies/2026/3/untitled-ontology-11/d>
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
